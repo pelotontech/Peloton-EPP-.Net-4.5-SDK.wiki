@@ -1,7 +1,7 @@
 ## General workflow
 
-* Create a RequestFactory with your authentication information (clientToken/ClientKey) and target URL
-* Use the RequestFactory to create a request
+* Create a `RequestFactory` with your authentication information (clientToken/ClientKey) and target URL
+* Use the `RequestFactory` to create a request
 * Populate the request with your required parameters
 * Call the appropriate post/update/delete/patch method on your request
 
@@ -19,6 +19,7 @@ The constructor for the request factory has four mandatory parameters
 ## Requests
 All requests correspond with the ones found in the documentation at sbapi.peloton-technologies.com
 
+```
 GetFundsTransferRequest
 GetFundsTransferNotificationsTokenRequest
 GetFundsTransferNotificationsRequest
@@ -30,8 +31,10 @@ GetCreditCardUpdateRequest
 GetCreditCardDeleteRequest
 GetCreditCardTransactionRequest
 GetStatementsRequest
+```
 
 ### Example
+```
 var requestFactory = new RequestFactory(123456, "Password123", "wiki", new Uri("sbtest.peloton-technologies.com"));
 var request = pelotonFactory.GetStatementsRequest();
 request.AccountToken = "62251FB823CB4A228108F6480F82229C";
@@ -39,5 +42,6 @@ request.FromDate = new DateTime(2016, 01, 01);
 request.ToDate = new DateTime(2016, 01, 31);
 
 var result = request.PostAsync().Result; // Synchronous execution
+```
 
 
