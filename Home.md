@@ -36,7 +36,7 @@ GetStatementsRequest
 ### Example
 ```
 var requestFactory = new RequestFactory(123456, "Password123", "wiki", new Uri("sbtest.peloton-technologies.com"));
-var request = pelotonFactory.GetStatementsRequest();
+var request = requestFactory.GetStatementsRequest();
 request.AccountToken = "62251FB823CB4A228108F6480F82229C";
 request.FromDate = new DateTime(2016, 01, 01);
 request.ToDate = new DateTime(2016, 01, 31);
